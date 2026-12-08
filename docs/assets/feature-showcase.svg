@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300">
+  <rect width="1100" height="300" rx="20" fill="#050B20" stroke="#1E3A8A" stroke-width="1.5"/>
+  <text x="48" y="48" font-family="Segoe UI, sans-serif" font-size="24" font-weight="800" fill="#F5F8FF">Key Capabilities &amp; Offline Highlights</text>
+
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="48" y="82" width="318" height="176" rx="16" fill="#0D1D42" stroke="#12D9FF" stroke-opacity="0.4"/>
+    <text x="72" y="118" font-size="17" font-weight="800" fill="#12D9FF">Geometric Precision UI</text>
+    <text x="72" y="148" font-size="13" fill="#CBD5E1">Dark obsidian geometric icons with</text>
+    <text x="72" y="168" font-size="13" fill="#CBD5E1">customizable 8 accent palettes, light/dark</text>
+    <text x="72" y="188" font-size="13" fill="#CBD5E1">themes, and restrained Reanimated motion.</text>
+    <text x="72" y="226" font-size="12" font-weight="700" fill="#38BDF8">Reduced Motion Supported</text>
+
+    <rect x="390" y="82" width="318" height="176" rx="16" fill="#0D1D42" stroke="#8B45FF" stroke-opacity="0.45"/>
+    <text x="414" y="118" font-size="17" font-weight="800" fill="#C084FC">Tactile Sound &amp; Haptics</text>
+    <text x="414" y="148" font-size="13" fill="#CBD5E1">24 custom offline WAV cues across keypad,</text>
+    <text x="414" y="168" font-size="13" fill="#CBD5E1">navigation, launch &amp; feedback categories</text>
+    <text x="414" y="188" font-size="13" fill="#CBD5E1">with bounded LRU ExoPlayer pool.</text>
+    <text x="414" y="226" font-size="12" font-weight="700" fill="#C084FC">Master Volume &amp; Category Toggles</text>
+
+    <rect x="732" y="82" width="318" height="176" rx="16" fill="#0D1D42" stroke="#10B981" stroke-opacity="0.45"/>
+    <text x="756" y="118" font-size="17" font-weight="800" fill="#34D399">100% Offline SQLite &amp; APK Share</text>
+    <text x="756" y="148" font-size="13" fill="#CBD5E1">Zero cloud dependency: local SQLite</text>
+    <text x="756" y="168" font-size="13" fill="#CBD5E1">history &amp; favourites persistence plus</text>
+    <text x="756" y="188" font-size="13" fill="#CBD5E1">native Android APK FileProvider sharing.</text>
+    <text x="756" y="226" font-size="12" font-weight="700" fill="#34D399">CSV Export &amp; Backup Included</text>
+  </g>
+</svg>

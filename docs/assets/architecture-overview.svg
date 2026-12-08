@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 380" width="1100" height="380">
+  <rect width="1100" height="380" rx="20" fill="#050B20" stroke="#1E3A8A" stroke-width="1.5"/>
+  <text x="48" y="48" font-family="Segoe UI, sans-serif" font-size="24" font-weight="800" fill="#F5F8FF">Application Architecture Overview</text>
+  <text x="48" y="74" font-family="Segoe UI, sans-serif" font-size="14" fill="#A9B9D8">Expo Router Navigation • Context State • Pure Calculation Engines • Local SQLite • Native Android APK Bridge</text>
+
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="48" y="108" width="225" height="225" rx="16" fill="#10254B" stroke="#12D9FF" stroke-opacity="0.45"/>
+    <text x="160" y="142" font-size="16" font-weight="800" fill="#12D9FF" text-anchor="middle">UI &amp; Routing Layer</text>
+    <text x="68" y="176" font-size="13" fill="#E2E8F0">• Expo Router Stacks/Tabs</text>
+    <text x="68" y="204" font-size="13" fill="#E2E8F0">• ErrorBoundary Recovery</text>
+    <text x="68" y="232" font-size="13" fill="#E2E8F0">• Geometric OmniIcon SVG</text>
+    <text x="68" y="260" font-size="13" fill="#E2E8F0">• Reanimated UI Thread</text>
+    <text x="68" y="288" font-size="13" fill="#E2E8F0">• Tactile Sound &amp; Haptics</text>
+
+    <rect x="308" y="108" width="225" height="225" rx="16" fill="#10254B" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <text x="420" y="142" font-size="16" font-weight="800" fill="#38BDF8" text-anchor="middle">State &amp; Search Layer</text>
+    <text x="328" y="176" font-size="13" fill="#E2E8F0">• AppProvider Context</text>
+    <text x="328" y="204" font-size="13" fill="#E2E8F0">• Single-Batch Preferences</text>
+    <text x="328" y="232" font-size="13" fill="#E2E8F0">• Lazy Global Search Index</text>
+    <text x="328" y="260" font-size="13" fill="#E2E8F0">• LRU Audio Player Pool (4)</text>
+    <text x="328" y="288" font-size="13" fill="#E2E8F0">• Offline Asset Pack</text>
+
+    <rect x="568" y="108" width="225" height="225" rx="16" fill="#10254B" stroke="#8B45FF" stroke-opacity="0.5"/>
+    <text x="680" y="142" font-size="16" font-weight="800" fill="#C084FC" text-anchor="middle">Calculation Engines</text>
+    <text x="588" y="176" font-size="13" fill="#E2E8F0">• 15 Pure TS Solver Engines</text>
+    <text x="588" y="204" font-size="13" fill="#E2E8F0">• Formula Reference Catalog</text>
+    <text x="588" y="232" font-size="13" fill="#E2E8F0">• Step-by-Step Explanations</text>
+    <text x="588" y="260" font-size="13" fill="#E2E8F0">• Unit &amp; Angle Precision</text>
+    <text x="588" y="288" font-size="13" fill="#E2E8F0">• 94 Automated Unit Tests</text>
+
+    <rect x="828" y="108" width="225" height="225" rx="16" fill="#10254B" stroke="#10B981" stroke-opacity="0.5"/>
+    <text x="940" y="142" font-size="16" font-weight="800" fill="#34D399" text-anchor="middle">Persistence &amp; Native</text>
+    <text x="848" y="176" font-size="13" fill="#E2E8F0">• expo-sqlite v2 Schema</text>
+    <text x="848" y="204" font-size="13" fill="#E2E8F0">• History &amp; Favourites DB</text>
+    <text x="848" y="232" font-size="13" fill="#E2E8F0">• Serialized Write Queue</text>
+    <text x="848" y="260" font-size="13" fill="#E2E8F0">• Android ApkShareModule</text>
+    <text x="848" y="288" font-size="13" fill="#E2E8F0">• FileProvider URI Sharing</text>
+  </g>
+</svg>

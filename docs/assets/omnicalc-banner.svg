@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050B20"/>
+      <stop offset="55%" stop-color="#08152F"/>
+      <stop offset="100%" stop-color="#13103D"/>
+    </linearGradient>
+    <radialGradient id="glowL" cx="18%" cy="30%" r="48%">
+      <stop offset="0%" stop-color="#12D9FF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#050B20" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowR" cx="85%" cy="72%" r="48%">
+      <stop offset="0%" stop-color="#8B45FF" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#050B20" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#12D9FF"/>
+      <stop offset="55%" stop-color="#087BFF"/>
+      <stop offset="100%" stop-color="#8B45FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="24" fill="url(#glowL)"/>
+  <rect width="1200" height="320" rx="24" fill="url(#glowR)"/>
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="23" fill="none" stroke="#12D9FF" stroke-opacity="0.28" stroke-width="1.5"/>
+
+  <g transform="translate(88,78)">
+    <rect x="0" y="0" width="164" height="164" rx="36" fill="#091534" stroke="#12D9FF" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="82" cy="82" r="46" fill="none" stroke="url(#accentGrad)" stroke-width="10"/>
+    <polygon points="94,30 74,84 94,84 64,136 82,86 64,86" fill="#FDE047"/>
+    <path d="M132 24 L136 34 L146 38 L136 42 L132 52 L128 42 L118 38 L128 34 Z" fill="#F8FAFC"/>
+  </g>
+
+  <text x="292" y="132" font-family="Segoe UI, system-ui, sans-serif" font-size="64" font-weight="800" fill="#F5F8FF" letter-spacing="2">OMNICALC</text>
+  <text x="294" y="176" font-family="Segoe UI, system-ui, sans-serif" font-size="24" font-weight="600" fill="#12D9FF">Calculate Everything — Offline Scientific, Engineering &amp; Formula Suite</text>
+
+  <g transform="translate(292,208)" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700">
+    <rect x="0" y="0" width="136" height="34" rx="17" fill="#10254B" stroke="#12D9FF" stroke-opacity="0.4"/>
+    <text x="68" y="22" fill="#E2E8F0" text-anchor="middle">4 Core Modules</text>
+    <rect x="150" y="0" width="146" height="34" rx="17" fill="#10254B" stroke="#38BDF8" stroke-opacity="0.4"/>
+    <text x="223" y="22" fill="#E2E8F0" text-anchor="middle">16 Categories</text>
+    <rect x="310" y="0" width="170" height="34" rx="17" fill="#10254B" stroke="#8B45FF" stroke-opacity="0.45"/>
+    <text x="395" y="22" fill="#E2E8F0" text-anchor="middle">175+ Formulas</text>
+    <rect x="494" y="0" width="144" height="34" rx="17" fill="#10254B" stroke="#10B981" stroke-opacity="0.45"/>
+    <text x="566" y="22" fill="#6EE7B7" text-anchor="middle">100% Offline</text>
+  </g>
+</svg>
