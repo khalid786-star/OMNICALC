@@ -8,8 +8,8 @@
   <h1>OMNICALC</h1>
   <p><strong>Scientific, Engineering &amp; Advanced Mathematics Calculator for Android</strong></p>
 
-  [![Expo SDK](https://img.shields.io/badge/Expo_SDK-~58.1.1-0B1938?style=for-the-badge&logo=expo&logoColor=12D9FF)](https://expo.dev)
-  [![React Native](https://img.shields.io/badge/React_Native-0.88.1-0B1938?style=for-the-badge&logo=react&logoColor=12D9FF)](https://reactnative.dev)
+  [![Expo SDK](https://img.shields.io/badge/Expo_SDK-~58.1.2-0B1938?style=for-the-badge&logo=expo&logoColor=12D9FF)](https://expo.dev)
+  [![React Native](https://img.shields.io/badge/React_Native-0.88.2-0B1938?style=for-the-badge&logo=react&logoColor=12D9FF)](https://reactnative.dev)
   [![TypeScript](https://img.shields.io/badge/TypeScript-~6.0.3-0B1938?style=for-the-badge&logo=typescript&logoColor=38BDF8)](https://www.typescriptlang.org)
   [![SQLite Offline](https://img.shields.io/badge/Storage-SQLite_Offline-0B1938?style=for-the-badge&logo=sqlite&logoColor=8B5CF6)](https://docs.expo.dev/versions/latest/sdk/sqlite/)
   [![Android APK](https://img.shields.io/badge/Android-Release_APK-0B1938?style=for-the-badge&logo=android&logoColor=22C55E)](./docs/INSTALLATION.md)
@@ -41,10 +41,10 @@
 
 | Layer | Technology / Library | Purpose |
 | --- | --- | --- |
-| **Framework & Navigation** | Expo SDK `~58.1.1`, React `19.3.0`, React Native `0.88.1`, `expo-router` | Cross-platform Android/iOS/Web navigation & file-based typed routes |
+| **Framework & Navigation** | Expo SDK `~58.1.2`, React `19.3.1`, React Native `0.88.2`, `expo-router` | Cross-platform Android/iOS/Web navigation & file-based typed routes |
 | **Language & Compiler** | TypeScript `~6.0.3`, React Compiler (`reactCompiler: true`) | Strict static typing across engines, schemas, constants, and UI |
 | **Offline Persistence** | `expo-sqlite` `~58.0.18` | SQLite WAL schema v2 (`favourites`, `app_preferences`, `calculation_history`) |
-| **Animation & Media** | `react-native-reanimated` `4.7.1`, `react-native-gesture-handler`, `react-native-svg`, `expo-audio`, `expo-haptics` | Hardware-accelerated transitions, geometric SVG icons, touch feedback |
+| **Animation & Media** | `react-native-reanimated` `4.7.2`, `react-native-worklets` `0.13.2`, `react-native-gesture-handler`, `react-native-svg`, `expo-audio`, `expo-haptics` | Hardware-accelerated transitions, geometric SVG icons, touch feedback |
 | **Native Android** | Kotlin (`ApkShareModule.kt`, `ApkSharePackage.kt`), Android `FileProvider` | Standalone APK sharing & Android adaptive branding (`com.omnicalc.app`) |
 | **Verification** | Node built-in test runner (`101` tests / `33` suites), `tsc`, `expo lint`, `expo-doctor` | Deterministic engine, schema migration, and regression coverage |
 
@@ -354,7 +354,7 @@ OMNICALC/
 ### 1. Prerequisites & Install
 
 - **Node.js** LTS + **npm**
-- **Android SDK** & **JDK 17** (only needed for local Android Gradle APK builds)
+- **Android SDK** & **JDK 17 / 21** (e.g., Android Studio JBR 21 for local Gradle builds; avoid JDK 25 with Groovy AST Gradle plugins)
 
 ```bash
 git clone https://github.com/khalid786-star/OMNICALC.git
@@ -395,7 +395,7 @@ Ensure `ANDROID_HOME` points to your Android SDK, then run:
 
 > **Windows Note:** `android/build.gradle` configures CMake native staging under `%USERPROFILE%\.omnicalc-cxx` (`@omnicalc-windows-disk-offload`) so tight workspace partitions are not exhausted by native `.cxx` intermediates, while `android/app/build.gradle` keeps short native build paths (`@omnicalc-windows-cmake-path`).
 >
-> **Signing Note:** The default `android/app/build.gradle` `release` build type uses `signingConfigs.debug` unless a production upload/release keystore and password are supplied at build time.
+> **Signing Note:** `android/app/build.gradle` configures `release` signing from `OMNICALC_UPLOAD_STORE_FILE`, `OMNICALC_UPLOAD_STORE_PASSWORD`, `OMNICALC_UPLOAD_KEY_ALIAS`, and `OMNICALC_UPLOAD_KEY_PASSWORD` (Gradle properties or environment variables), falling back to `debug` signing only when upload credentials are omitted.
 
 ### Option B — Cloud Build via EAS
 
@@ -411,15 +411,23 @@ Profiles are defined in [`eas.json`](./eas.json) (`development`, `preview` APK, 
 
 ### Completed
 - 4 core modules, 16 numbered domain categories, 96 specialized child submodules, and 175 curated formulas with worked examples.
-- 16 deterministic TypeScript calculation engines backed by 101 passing automated tests.
+- 16 deterministic TypeScript calculation engines backed by 101 passing automated tests across 33 suites.
 - Offline SQLite schema v2 (`favourites`, `app_preferences`, `calculation_history` with CSV export).
 - Native Android `ApkShareModule` + `FileProvider` APK sharing integration and EAS build configuration.
+- Automated GitHub Actions CI (`npx tsc --noEmit`, `npx eslint .`, and Node engine/service tests), Dependabot rules, and CodeQL default setup.
 - 30 genuine live-device application showcase captures documented across the repository.
 
 ### Planned
-- Configure CI/EAS production keystore signing for Play Store `.aab` and standalone signed `.apk` releases.
+- Complete local release keystore sealing (`OMNICALC_UPLOAD_*`) and physical-device release APK verification before publishing a `v1.0.0` GitHub Release.
 - Expand engineering and diploma interactive plotting and quick unit-conversion shortcuts.
-- Add automated GitHub Actions verification workflows (`tsc` and Node engine/service test suite on pull requests).
+
+---
+
+## Privacy, Permissions & Offline Posture
+
+- **Offline-Only Core:** All 16 calculation engines, formula references, offline touch audio, and SQLite persistence operate locally without network requests, telemetry, analytics SDKs, or advertising libraries (`expo.modules.updates.ENABLED=false`).
+- **On-Device Data:** Preferences, Favourites, and Calculation History live inside the app's private Android SQLite database (`omnicalc.db`), with `android:allowBackup="false"` and in-app Settings options to clear History, Favourites, or all local data. Note: SQLite rows are stored in the OS app sandbox without separate SQLCipher database encryption.
+- **Minimal Android Permissions:** `RECORD_AUDIO` is explicitly removed; storage permissions only target `maxSdkVersion="32"` for compatibility; `FileProvider` exports only `cache/shared-apk/` via `content://` URIs during explicit APK sharing; `INTERNET` is only used during Metro development or user-initiated creator links (`Linking.openURL`). See [`SECURITY.md`](./SECURITY.md) for full details.
 
 ---
 

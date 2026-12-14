@@ -19,8 +19,6 @@
   ],
   "exclude": [
     "node_modules",
-    "node_modules-damaged-backup",
-    "node_modules-partial-backup",
     "android",
     "ios",
     "babel.config.js",

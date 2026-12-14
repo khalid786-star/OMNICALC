@@ -2,9 +2,15 @@
 
 ## Local-First Privacy Architecture
 
-- OMNICALC performs core mathematical, scientific, and engineering calculations locally on-device using deterministic TypeScript engines (`src/engines/`).
-- User preferences, pinned favourites, and calculation logs are stored locally in an on-device SQLite database (`omnicalc.db` via `expo-sqlite`) without cloud synchronization or analytics telemetry.
-- Repository rules (`.gitignore`) exclude signing keystores, certificates, `.env` files, credentials, and build binaries.
+- **Offline Calculation & Storage:** OMNICALC performs core mathematical, scientific, and engineering calculations locally on-device using deterministic TypeScript engines (`src/engines/`) with OTA remote updates disabled (`expo.modules.updates.ENABLED=false`).
+- **On-Device Database & Controls:** User preferences, pinned favourites, and calculation history are stored inside the app's private SQLite database (`omnicalc.db` via `expo-sqlite` in WAL mode) without cloud sync, advertising SDKs, or analytics telemetry. Users can clear History, Favourites, or all local records from **Settings**. Note: SQLite relies on Android app-sandbox isolation (`android:allowBackup="false"`) and does not apply separate SQLCipher encryption at rest.
+- **Permissions & Sharing Boundaries:** `RECORD_AUDIO` is explicitly removed from [AndroidManifest.xml](./android/app/src/main/AndroidManifest.xml), legacy external storage flags are capped at `android:maxSdkVersion="32"`, internal `AudioControlsService` and `FileProvider` are non-exported (`exported="false"`), and native APK sharing exports only the `shared-apk/` cache subdirectory over temporary `content://` `FLAG_GRANT_READ_URI_PERMISSION` intents.
+- **Network Scope:** Core calculator workflows run completely offline. Network access (`INTERNET` / `Linking.openURL`) is only triggered when a user explicitly opens external creator profile links in **Home**, **Settings**, or **About**, or during local Metro development.
+- **Repository Secret Hygiene:** `.gitignore` excludes signing keystores, certificates, `.env` files, credentials, databases, and APK build binaries from version control.
+
+## Known Limitations & Compliance Note
+
+- This policy accurately describes implemented code and configuration in `main`; it does not represent an independent third-party legal certification or external penetration test.
 
 ## Supported Versions
 
