@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
-    "@expo/ui": "~58.1.0",
+    "@expo/ui": "~59.0.0",
     "expo": "~58.1.1",
     "expo-application": "~58.1.2",
     "expo-asset": "~58.0.21",
