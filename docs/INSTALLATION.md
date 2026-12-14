@@ -23,15 +23,23 @@ npm install
 
 ---
 
-## 2. Running in Development
+## 2. Running in Development (Expo Go & Development Build)
 
 ```bash
-npx expo start
+# Default interactive start (LAN / localhost)
+npm start
+
+# Explicit LAN or cross-network tunnel for Expo Go QR sharing
+npm run start:lan
+npm run start:tunnel
 ```
 
 - Press **`a`** to launch on an attached Android device (over ADB) or Android emulator.
 - Press **`w`** to open the web build (`react-native-web`).
-- **Expo Go note:** Custom native modules such as `ApkShareModule` (native APK self-sharing via `FileProvider`) require a development build (`npx expo run:android` / `eas build --profile development`) or standalone release APK rather than Expo Go.
+- **Windows / Expo Go troubleshooting:**
+  - Ensure only one Expo instance is bound to port `8081` (stop any older folder instance before starting the master project).
+  - If your Windows Wi-Fi profile is set to `Public` or your laptop also has a virtual `vEthernet (WSL)` adapter, use `npm run start:tunnel` or set `REACT_NATIVE_PACKAGER_HOSTNAME=<your-wifi-ipv4>` before `npm run start:lan`.
+- **Expo Go native module limitation:** Custom Kotlin native modules such as `ApkShareModule` (native APK self-sharing via `FileProvider`) are not bundled in standard Expo Go (`apk-share-service.ts` safely returns `native_unavailable` inside Expo Go). Core calculator, formula, offline audio, haptics, and SQLite features work in SDK 58 Expo Go; testing native APK sharing requires a development build (`npx expo run:android` / `eas build --profile development`) or standalone APK.
 
 ---
 
@@ -40,8 +48,11 @@ npx expo start
 Run all verification checks locally:
 
 ```bash
-# TypeScript static verification
-npx tsc --noEmit
+# Generate Expo TypeScript declarations (required on clean clones) + static typecheck
+npm run typecheck
+
+# ESLint check
+npx eslint .
 
 # Deterministic engine & SQLite repository unit tests
 node --import ./src/engines/__tests__/ts-resolve-hook.mjs --test src/engines/__tests__/*.test.mjs src/services/__tests__/*.test.mjs
@@ -54,10 +65,16 @@ npx expo-doctor
 
 ## 4. Building an Android APK
 
-### Option A — Local Gradle Release Build
+### Option A — Local Gradle Debug & Release Builds
 
-1. Ensure `ANDROID_HOME` and JDK 17 are configured.
-2. Generate native project if needed (`npx expo prebuild --platform android`), then compile:
+1. Ensure `ANDROID_HOME` and JDK 21+ are configured.
+2. Ensure a debug keystore exists at `android/app/debug.keystore` (gitignored by `*.keystore`) before building debug APKs:
+
+```powershell
+.\android\gradlew.bat -p android :app:assembleDebug
+```
+
+3. For release builds signed with your private upload keystore, supply `OMNICALC_UPLOAD_STORE_FILE`, `OMNICALC_UPLOAD_STORE_PASSWORD`, `OMNICALC_UPLOAD_KEY_ALIAS`, and `OMNICALC_UPLOAD_KEY_PASSWORD` via Gradle properties or environment variables (never commit keystore passwords):
 
 ```powershell
 .\android\gradlew.bat -p android assembleRelease "-PreactNativeArchitectures=armeabi-v7a,arm64-v8a,x86_64" --no-daemon
@@ -65,7 +82,7 @@ npx expo-doctor
 
 > **Windows Build Notes:**
 > - `android/build.gradle` configures CMake native staging under `%USERPROFILE%\.omnicalc-cxx` (`@omnicalc-windows-disk-offload`) to prevent long-path errors and excessive workspace disk usage.
-> - Default `android/app/build.gradle` `release` signing uses `signingConfigs.debug` unless production keystore credentials are supplied via untracked environment/Gradle configuration.
+> - `android/app/build.gradle` signs `release` with `signingConfigs.release` when `OMNICALC_UPLOAD_*` credentials are provided, and warns and falls back to `signingConfigs.debug` when they are omitted (do not distribute a debug-signed release build as a production release).
 
 ### Option B — Cloud Build via EAS (`eas.json`)
 
