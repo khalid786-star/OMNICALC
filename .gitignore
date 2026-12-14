@@ -40,4 +40,36 @@ example
 
 # generated native folders
 /ios
-/android
+# Android generated files and local caches
+/android/.gradle/
+/android/.kotlin/
+/android/**/build/
+/android/.cxx/
+/android/local.properties
+
+# OMNICALC local backups, credentials, build artifacts, caches & databases
+/backups/
+/local-data/
+/build-artifacts/
+/release-apk/
+/credentials/
+/logs/
+/.cxx_s/
+*.keystore
+*.apk
+*.aab
+*.db
+*.sqlite
+*.sqlite3
+*-wal
+*-shm
+*.log
+*.bak
+*.backup
+*.old
+.env
+.env.*
+local.properties
+/marketing/
+/node_modules-damaged-backup/
+/node_modules-partial-backup/
