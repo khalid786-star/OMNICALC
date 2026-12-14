@@ -15,7 +15,16 @@ updates:
           - '@expo/*'
         update-types:
           - patch
+      react-patch:
+        patterns:
+          - 'react'
+          - 'react-dom'
+          - '@types/react'
+        update-types:
+          - patch
     ignore:
+      - dependency-name: 'eslint'
+        update-types: ['version-update:semver-major']
       - dependency-name: 'expo'
         update-types: ['version-update:semver-major']
       - dependency-name: 'expo-*'
