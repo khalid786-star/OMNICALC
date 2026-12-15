@@ -12,7 +12,7 @@
   [![React Native](https://img.shields.io/badge/React_Native-0.88.2-0B1938?style=for-the-badge&logo=react&logoColor=12D9FF)](https://reactnative.dev)
   [![TypeScript](https://img.shields.io/badge/TypeScript-~6.0.3-0B1938?style=for-the-badge&logo=typescript&logoColor=38BDF8)](https://www.typescriptlang.org)
   [![SQLite Offline](https://img.shields.io/badge/Storage-SQLite_Offline-0B1938?style=for-the-badge&logo=sqlite&logoColor=8B5CF6)](https://docs.expo.dev/versions/latest/sdk/sqlite/)
-  [![Android APK](https://img.shields.io/badge/Android-Release_APK-0B1938?style=for-the-badge&logo=android&logoColor=22C55E)](./docs/INSTALLATION.md)
+  [![Android APK](https://img.shields.io/badge/Android-APK_Guide-0B1938?style=for-the-badge&logo=android&logoColor=22C55E)](./docs/INSTALLATION.md)
 
 </div>
 
@@ -374,28 +374,43 @@ npx expo start
 ### 3. Typecheck, Tests, and Diagnostics
 
 ```bash
-npx tsc --noEmit
-node --import ./src/engines/__tests__/ts-resolve-hook.mjs --test src/engines/__tests__/*.test.mjs src/services/__tests__/*.test.mjs
+npm run typecheck
+npm test
+npx eslint .
 npx expo-doctor
 ```
 
-> Verified baseline: `npx tsc --noEmit` exits cleanly (`0` errors) and the engine/service suite passes `101 / 101` tests across `33` suites.
+> Verified baseline: `npm run typecheck` exits cleanly (`0` errors), `npx eslint .` reports `0` errors, and `npm test` passes `101 / 101` tests across `33` suites.
 
 ---
 
 ## Building Android APK
 
-### Option A — Local Gradle Release Build
+### Build Variants & Signing Modes
+
+| Variant | How Built | Embedded JS Bundle | Offline Standalone | Signing Identity |
+| --- | --- | --- | --- | --- |
+| **Expo Go** | `npm start` / `npm run start:tunnel` | Served by Metro | No | Expo Go host runtime (custom Kotlin `ApkShareModule` unavailable) |
+| **Development Build** | `:app:assembleDebug` / `npm run android` | Served by Metro (`localhost:8081`) | No | Android debug keystore (`CN=Android Debug`) |
+| **Standalone Debug-Signed APK** | `:app:assembleRelease` without `OMNICALC_UPLOAD_*` | Yes (`assets/index.android.bundle`, Hermes) | Yes (internal testing only) | Debug fallback keystore (`CN=Android Debug` — **not** for production release) |
+| **Production Release Build** | `:app:assembleRelease` with `OMNICALC_UPLOAD_*` or EAS `production` | Yes (`assets/index.android.bundle`, Hermes) | Yes (production/Play Store) | Private upload keystore |
+
+### Option A — Local Gradle Builds
 
 Ensure `ANDROID_HOME` points to your Android SDK, then run:
 
 ```powershell
-.\android\gradlew.bat -p android assembleRelease "-PreactNativeArchitectures=armeabi-v7a,arm64-v8a,x86_64" --no-daemon
+# Standalone bundled APK (uses private upload keystore when OMNICALC_UPLOAD_* is set; falls back to debug signing for local testing)
+.\android\gradlew.bat -p android assembleRelease --no-daemon
+
+# Development APK (connects to Metro over USB/ADB or LAN)
+.\android\gradlew.bat -p android :app:assembleDebug --no-daemon
 ```
 
 > **Windows Note:** `android/build.gradle` configures CMake native staging under `%USERPROFILE%\.omnicalc-cxx` (`@omnicalc-windows-disk-offload`) so tight workspace partitions are not exhausted by native `.cxx` intermediates, while `android/app/build.gradle` keeps short native build paths (`@omnicalc-windows-cmake-path`).
 >
-> **Signing Note:** `android/app/build.gradle` configures `release` signing from `OMNICALC_UPLOAD_STORE_FILE`, `OMNICALC_UPLOAD_STORE_PASSWORD`, `OMNICALC_UPLOAD_KEY_ALIAS`, and `OMNICALC_UPLOAD_KEY_PASSWORD` (Gradle properties or environment variables), falling back to `debug` signing only when upload credentials are omitted.
+> **Verification:** Inspect any built APK signature cleanly with Android Build Tools:
+> `apksigner verify --verbose --print-certs <path-to-apk>`
 
 ### Option B — Cloud Build via EAS
 

@@ -19,7 +19,7 @@ cd OMNICALC
 npm install
 ```
 
-> **Expo dependency rule:** Use `npx expo install <package>` when adding or updating Expo SDK packages so native compatibility with `expo ~58.1.1` and `react-native 0.88.1` is preserved.
+> **Expo dependency rule:** Use `npx expo install <package>` when adding or updating Expo SDK packages so native compatibility with `expo ~58.1.2` and `react-native 0.88.2` is preserved.
 
 ---
 
@@ -80,9 +80,11 @@ npx expo-doctor
 .\android\gradlew.bat -p android assembleRelease "-PreactNativeArchitectures=armeabi-v7a,arm64-v8a,x86_64" --no-daemon
 ```
 
-> **Windows Build Notes:**
-> - `android/build.gradle` configures CMake native staging under `%USERPROFILE%\.omnicalc-cxx` (`@omnicalc-windows-disk-offload`) to prevent long-path errors and excessive workspace disk usage.
-> - `android/app/build.gradle` signs `release` with `signingConfigs.release` when `OMNICALC_UPLOAD_*` credentials are provided, and warns and falls back to `signingConfigs.debug` when they are omitted (do not distribute a debug-signed release build as a production release).
+> **Signing & Variant Distinction:**
+> - **Development Build (`:app:assembleDebug`)**: Connects to Metro over USB/LAN (`adb reverse tcp:8081 tcp:8081`); does not run standalone offline.
+> - **Standalone Debug-Signed APK (`:app:assembleRelease` without `OMNICALC_UPLOAD_*`)**: Embeds compiled Hermes bytecode (`assets/index.android.bundle`) and runs 100% offline without Metro, signed with `signingConfigs.debug` for testing only (never distribute as a production release).
+> - **Production Release APK / AAB (`:app:assembleRelease` with `OMNICALC_UPLOAD_*` or EAS `production`)**: Embeds Hermes bytecode and is signed with the private upload keystore (`omnicalc-release.keystore`).
+> - **Windows Build Note:** `android/build.gradle` configures CMake native staging under `%USERPROFILE%\.omnicalc-cxx` (`@omnicalc-windows-disk-offload`) to prevent long-path errors and excessive workspace disk usage.
 
 ### Option B — Cloud Build via EAS (`eas.json`)
 
