@@ -275,9 +275,37 @@ describe('Phase 17 Part 4: App Guide, FAQ & About Cleanup', () => {
 
   it('includes Creator profile on about.tsx without exposing tech stack details', () => {
     const aboutSource = fs.readFileSync(path.resolve('src/app/about.tsx'), 'utf8');
+    const hasExactHttpsLiteral = (source, expectedHost, expectedPath) => {
+      for (const match of source.matchAll(/['"](https:\/\/[^'"]+)['"]/g)) {
+        try {
+          const parsed = new URL(match[1]);
+          if (
+            parsed.protocol === 'https:' &&
+            parsed.hostname === expectedHost &&
+            parsed.pathname === expectedPath
+          ) {
+            return true;
+          }
+        } catch {
+          // Ignore malformed literal
+        }
+      }
+      return false;
+    };
+
     assert.ok(aboutSource.includes('Reddy Shaikh Mohammad Khalid'));
-    assert.ok(aboutSource.includes('https://github.com/khalid786-star'));
-    assert.ok(aboutSource.includes('https://www.linkedin.com/in/shaik-mohammad-khalid-43a6ab39a'));
+    assert.ok(hasExactHttpsLiteral(aboutSource, 'github.com', '/khalid786-star'));
+    assert.ok(
+      hasExactHttpsLiteral(aboutSource, 'www.linkedin.com', '/in/shaik-mohammad-khalid-43a6ab39a')
+    );
+    assert.equal(
+      hasExactHttpsLiteral(
+        "const fake = 'https://evil.example/github.com/khalid786-star';",
+        'github.com',
+        '/khalid786-star'
+      ),
+      false
+    );
     assert.equal(aboutSource.includes('TypeScript'), false);
     assert.equal(aboutSource.includes('Expo SDK'), false);
     assert.equal(aboutSource.includes('SQLite'), false);

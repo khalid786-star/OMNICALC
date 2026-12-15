@@ -80,9 +80,29 @@ describe('Modular Android Settings Structure & Routes', () => {
     assert.ok(hubSource.includes("pathname: '/help', params: { tab: 'faq' }"));
     assert.ok(hubSource.includes("pathname: '/feedback', params: { kind: 'Feature Request' }"));
     assert.ok(hubSource.includes("pathname: '/feedback', params: { kind: 'Bug Report' }"));
+    const hasExactHttpsLiteral = (source, expectedHost, expectedPath) => {
+      for (const match of source.matchAll(/['"](https:\/\/[^'"]+)['"]/g)) {
+        try {
+          const parsed = new URL(match[1]);
+          if (
+            parsed.protocol === 'https:' &&
+            parsed.hostname === expectedHost &&
+            parsed.pathname === expectedPath
+          ) {
+            return true;
+          }
+        } catch {
+          // Ignore malformed literal
+        }
+      }
+      return false;
+    };
+
     assert.ok(hubSource.includes("router.push('/about')"));
-    assert.ok(hubSource.includes('https://github.com/khalid786-star'));
-    assert.ok(hubSource.includes('https://www.linkedin.com/in/shaik-mohammad-khalid-43a6ab39a'));
+    assert.ok(hasExactHttpsLiteral(hubSource, 'github.com', '/khalid786-star'));
+    assert.ok(
+      hasExactHttpsLiteral(hubSource, 'www.linkedin.com', '/in/shaik-mohammad-khalid-43a6ab39a')
+    );
   });
 
   it('reuses help.tsx and feedback.tsx with query-parameter preselection', () => {

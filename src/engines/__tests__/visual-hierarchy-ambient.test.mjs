@@ -32,9 +32,29 @@ describe('Settings Submodules, Creator Details & UI Refinements', () => {
       'utf8'
     );
 
+    const hasExactHttpsLiteral = (source, expectedHost, expectedPath) => {
+      for (const match of source.matchAll(/['"](https:\/\/[^'"]+)['"]/g)) {
+        try {
+          const parsed = new URL(match[1]);
+          if (
+            parsed.protocol === 'https:' &&
+            parsed.hostname === expectedHost &&
+            parsed.pathname === expectedPath
+          ) {
+            return true;
+          }
+        } catch {
+          // Ignore malformed literal
+        }
+      }
+      return false;
+    };
+
     assert.ok(settingsSrc.includes('Reddy Shaikh Mohammad Khalid'));
-    assert.ok(settingsSrc.includes('https://github.com/khalid786-star'));
-    assert.ok(settingsSrc.includes('https://www.linkedin.com/in/shaik-mohammad-khalid-43a6ab39a'));
+    assert.ok(hasExactHttpsLiteral(settingsSrc, 'github.com', '/khalid786-star'));
+    assert.ok(
+      hasExactHttpsLiteral(settingsSrc, 'www.linkedin.com', '/in/shaik-mohammad-khalid-43a6ab39a')
+    );
     assert.ok(settingsSrc.includes("router.push('/about')"));
 
     assert.equal(brandHeaderSrc.includes('>Offline<'), false);
@@ -44,8 +64,10 @@ describe('Settings Submodules, Creator Details & UI Refinements', () => {
     assert.ok(exprCalcSrc.includes('flex: keySpan'));
 
     assert.ok(aboutSrc.includes('Reddy Shaikh Mohammad Khalid'));
-    assert.ok(aboutSrc.includes('https://github.com/khalid786-star'));
-    assert.ok(aboutSrc.includes('https://www.linkedin.com/in/shaik-mohammad-khalid-43a6ab39a'));
+    assert.ok(hasExactHttpsLiteral(aboutSrc, 'github.com', '/khalid786-star'));
+    assert.ok(
+      hasExactHttpsLiteral(aboutSrc, 'www.linkedin.com', '/in/shaik-mohammad-khalid-43a6ab39a')
+    );
     assert.equal(aboutSrc.includes('TypeScript'), false);
     assert.equal(aboutSrc.includes('Expo SDK'), false);
   });
