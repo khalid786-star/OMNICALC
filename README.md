@@ -412,6 +412,8 @@ Ensure `ANDROID_HOME` points to your Android SDK, then run:
 > **Verification:** Inspect any built APK signature cleanly with Android Build Tools:
 > `apksigner verify --verbose --print-certs <path-to-apk>`
 
+See [`docs/DISTRIBUTION.md`](./docs/DISTRIBUTION.md) for standalone testing APK SHA-256 checksums, sideloading steps, and production release signing readiness.
+
 ### Option B — Cloud Build via EAS
 
 ```bash
@@ -451,6 +453,8 @@ Profiles are defined in [`eas.json`](./eas.json) (`development`, `preview` APK, 
 - [`docs/FEATURES.md`](./docs/FEATURES.md) — Complete module, category, submodule & formula catalog
 - [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — Navigation tree, layers, SQLite v2 schema & engines
 - [`docs/INSTALLATION.md`](./docs/INSTALLATION.md) — Local development, verification & Android APK build instructions
+- [`docs/DISTRIBUTION.md`](./docs/DISTRIBUTION.md) — APK verification, sideload installation guide & production release readiness
+- [`docs/PORTFOLIO.md`](./docs/PORTFOLIO.md) — Technical portfolio case study & engineering walkthrough
 - [`docs/SCREENSHOTS.md`](./docs/SCREENSHOTS.md) — Indexed reference for all 30 showcase images
 - [`CONTRIBUTING.md`](./CONTRIBUTING.md) — Development standards & test requirements
 - [`CHANGELOG.md`](./CHANGELOG.md) — Documented milestones

@@ -20,8 +20,9 @@ Thank you for your interest in contributing to **OMNICALC**. This guide outlines
 4. **Required Checks Before Submitting a PR**
 
 ```bash
-npx tsc --noEmit
-node --import ./src/engines/__tests__/ts-resolve-hook.mjs --test src/engines/__tests__/*.test.mjs src/services/__tests__/*.test.mjs
+npm run typecheck
+npm test
+npx eslint .
 npx expo-doctor
 ```
 
